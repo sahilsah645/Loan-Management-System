@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LoanFlow — Create Account</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0a0f1e;--ink2:#3a4060;--ink3:#7a82a0;
+  --surface:#ffffff;--surface2:#f4f6fc;--surface3:#eaedf7;
+  --brand:#1a56db;--brand2:#0e3eb8;--brand-light:#e8effe;
+  --success:#0d9c6e;--danger:#e02424;
+  --border:#dde2f0;--radius:12px;--font:'Sora',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);background:var(--surface2);color:var(--ink);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px}
+
+.card{background:var(--surface);border-radius:20px;box-shadow:0 4px 40px rgba(10,15,40,.09);width:100%;max-width:560px;padding:48px}
+.card-header{margin-bottom:36px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.brand-icon{width:34px;height:34px;background:var(--brand);border-radius:8px;display:flex;align-items:center;justify-content:center}
+.brand-icon svg{width:18px;height:18px;fill:none;stroke:white;stroke-width:2;stroke-linecap:round}
+.brand-name{font-size:17px;font-weight:700;color:var(--ink)}
+.card-header h1{font-size:26px;font-weight:700;letter-spacing:-.4px;margin-bottom:6px}
+.card-header p{font-size:14px;color:var(--ink3)}
+
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-grid .full{grid-column:1/-1}
+.form-group{display:flex;flex-direction:column}
+.form-group label{font-size:12.5px;font-weight:600;color:var(--ink2);margin-bottom:6px;letter-spacing:.1px}
+.form-group input,.form-group select{height:44px;border:1.5px solid var(--border);border-radius:10px;padding:0 13px;font-family:var(--font);font-size:14px;color:var(--ink);background:var(--surface);outline:none;transition:border-color .2s,box-shadow .2s}
+.form-group input:focus,.form-group select:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(26,86,219,.1)}
+.form-group .err{font-size:12px;color:var(--danger);margin-top:4px;display:none}
+.form-group.has-error input{border-color:var(--danger)}
+.form-group.has-error .err{display:block}
+
+.role-wrap{position:relative}
+.role-wrap select{width:100%;appearance:none;padding-right:34px;cursor:pointer}
+.role-wrap::after{content:'▾';position:absolute;right:13px;top:50%;transform:translateY(-50%);color:var(--ink3);pointer-events:none}
+
+.password-wrap{position:relative}
+.password-wrap input{padding-right:44px}
+.toggle-pass{position:absolute;right:13px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:var(--ink3);font-size:16px;padding:4px}
+
+.strength-bar{height:3px;border-radius:2px;background:var(--surface3);margin-top:6px;overflow:hidden}
+.strength-fill{height:100%;border-radius:2px;transition:width .3s,background .3s;width:0}
+
+.terms{display:flex;align-items:flex-start;gap:10px;margin:20px 0;font-size:13px;color:var(--ink3);cursor:pointer}
+.terms input[type=checkbox]{width:16px;height:16px;margin-top:1px;accent-color:var(--brand);flex-shrink:0}
+.terms a{color:var(--brand)}
+
+.btn-primary{width:100%;height:48px;background:var(--brand);color:white;border:none;border-radius:var(--radius);font-family:var(--font);font-size:15px;font-weight:600;cursor:pointer;transition:background .2s,transform .1s}
+.btn-primary:hover{background:var(--brand2)}
+.btn-primary:active{transform:scale(.985)}
+
+.login-link{text-align:center;margin-top:20px;font-size:13.5px;color:var(--ink3)}
+.login-link a{color:var(--brand);font-weight:600;text-decoration:none}
+.login-link a:hover{text-decoration:underline}
+
+.success-state{display:none;text-align:center;padding:20px 0}
+.success-state .check{width:60px;height:60px;background:#dcfce7;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:26px}
+.success-state h3{font-size:20px;font-weight:700;margin-bottom:8px}
+.success-state p{font-size:14px;color:var(--ink3);margin-bottom:24px}
+.btn-secondary{height:44px;padding:0 24px;background:var(--brand-light);color:var(--brand);border:none;border-radius:10px;font-family:var(--font);font-size:14px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="card-header">
+    <div class="brand">
+      <div class="brand-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+      <span class="brand-name">LoanFlow</span>
+    </div>
+    <h1>Create your account</h1>
+    <p>Join LoanFlow to manage your loans seamlessly</p>
+  </div>
+
+  <div id="form-area">
+    <form onsubmit="handleRegister(event)" novalidate>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" id="fname" placeholder="Arjun" required>
+          <span class="err">Required</span>
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" id="lname" placeholder="Sharma" required>
+          <span class="err">Required</span>
+        </div>
+        <div class="form-group full">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="arjun@example.com" required>
+          <span class="err">Enter a valid email</span>
+        </div>
+        <div class="form-group full">
+          <label>Phone Number</label>
+          <input type="tel" id="phone" placeholder="+91 98765 43210" required>
+          <span class="err">Required</span>
+        </div>
+        <div class="form-group full">
+          <label>Register as</label>
+          <div class="role-wrap">
+            <select id="role">
+              <option value="debtor">Debtor — I want to apply for loans</option>
+              <option value="creditor">Creditor — I review and manage loans</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group full">
+          <label>Password</label>
+          <div class="password-wrap">
+            <input type="password" id="password" placeholder="Min. 8 characters" oninput="checkStrength(this.value)" required>
+            <button type="button" class="toggle-pass" onclick="togglePwd()">👁</button>
+          </div>
+          <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+          <span class="err">Min 8 characters required</span>
+        </div>
+        <div class="form-group full">
+          <label>Confirm Password</label>
+          <input type="password" id="confirm" placeholder="Re-enter password" required>
+          <span class="err">Passwords do not match</span>
+        </div>
+      </div>
+      <label class="terms"><input type="checkbox" id="terms-chk" required> I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a></label>
+      <button type="submit" class="btn-primary">Create Account</button>
+    </form>
+  </div>
+
+  <div class="success-state" id="success-area">
+    <div class="check">✓</div>
+    <h3>Account created!</h3>
+    <p>Welcome to LoanFlow. Your account is ready to use.</p>
+    <a href="Login.html" class="btn-secondary">Go to Sign In</a>
+  </div>
+
+  <p class="login-link">Already have an account? <a href="Login.html">Sign in</a></p>
+</div>
+
+<script>
+function togglePwd(){
+  const p=document.getElementById('password');
+  p.type=p.type==='password'?'text':'password';
+}
+function checkStrength(v){
+  const f=document.getElementById('strength-fill');
+  let s=0;
+  if(v.length>=8)s++;if(v.length>=12)s++;if(/[A-Z]/.test(v))s++;if(/[0-9]/.test(v))s++;if(/[^a-zA-Z0-9]/.test(v))s++;
+  const pct=[0,25,45,65,80,100][s];
+  const cols=['','#e02424','#d97706','#d97706','#0d9c6e','#0d9c6e'][s];
+  f.style.width=pct+'%';f.style.background=cols;
+}
+function handleRegister(e){
+  e.preventDefault();
+  let ok=true;
+  ['fname','lname','email','phone','password','confirm'].forEach(id=>{
+    const el=document.getElementById(id);
+    const grp=el.closest('.form-group');
+    if(!el.value.trim()||(id==='confirm'&&el.value!==document.getElementById('password').value)){
+      grp.classList.add('has-error');ok=false;
+    } else { grp.classList.remove('has-error'); }
+  });
+  if(!document.getElementById('terms-chk').checked){ok=false;}
+  if(ok){
+    document.getElementById('form-area').style.display='none';
+    document.getElementById('success-area').style.display='block';
+  }
+}
+</script>
+</body>
+</html>
